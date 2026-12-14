@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="av4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#FECDD3"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#av4)"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#E11D48" stroke-width="3" stroke-dasharray="8 8" opacity="0.45">
+    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="16s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M40,200 C44,146 66,130 100,130 C134,130 156,146 160,200 Z" fill="#BE123C"/>
+  <path d="M56,95 C56,54 74,38 100,38 C126,38 144,54 144,95 C144,126 126,142 100,142 C74,142 56,126 56,95 Z" fill="#E11D48"/>
+  <circle cx="100" cy="92" r="30" fill="#FDE2C8"/>
+  <circle cx="89" cy="92" r="3" fill="#1F2937"/>
+  <circle cx="111" cy="92" r="3" fill="#1F2937"/>
+  <circle cx="83" cy="99" r="4" fill="#FB7185" opacity="0.45"/>
+  <circle cx="117" cy="99" r="4" fill="#FB7185" opacity="0.45"/>
+  <path d="M91,105 Q100,113 109,105" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="48" cy="52" r="5" fill="#FB7185">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+</svg>

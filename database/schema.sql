@@ -10,6 +10,9 @@ CREATE EXTENSION IF NOT EXISTS pg_trgm;
 DROP VIEW IF EXISTS v_statistik_bulanan CASCADE;
 DROP VIEW IF EXISTS v_statistik_pokja CASCADE;
 DROP VIEW IF EXISTS v_kegiatan_publik CASCADE;
+DROP TABLE IF EXISTS survei_warga CASCADE;
+DROP TABLE IF EXISTS master_rw CASCADE;
+DROP TABLE IF EXISTS program_kerja CASCADE;
 DROP TABLE IF EXISTS log_aktivitas CASCADE;
 DROP TABLE IF EXISTS pesan_kontak CASCADE;
 DROP TABLE IF EXISTS pengumuman CASCADE;
@@ -55,6 +58,7 @@ CREATE TABLE profil_pengurus (
     nama VARCHAR(150) NOT NULL,
     jabatan VARCHAR(100) NOT NULL,
     pokja_id INT REFERENCES pokja(id) ON DELETE SET NULL, -- NULL jika Pengurus Inti (Ketua, Sekretaris, Bendahara)
+    alamat VARCHAR(255),
     periode VARCHAR(50) DEFAULT '2024 - 2029',
     foto_url TEXT,
     urutan INT DEFAULT 1,
@@ -75,6 +79,13 @@ CREATE TABLE kegiatan (
     tautan_sosmed TEXT,
     status VARCHAR(20) DEFAULT 'terbit' CHECK (status IN ('draft', 'terbit', 'disembunyikan')),
     foto_sampul TEXT,
+    kode_kegiatan VARCHAR(30) UNIQUE,
+    id_rw VARCHAR(20),
+    sumber_data VARCHAR(100),
+    ketepatan_tanggal VARCHAR(100),
+    sasaran VARCHAR(255),
+    sumber_dana VARCHAR(150),
+    cakupan_wilayah VARCHAR(150),
     dibuat_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     diperbarui_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -104,6 +115,17 @@ CREATE TABLE produk (
     no_telepon VARCHAR(50) NOT NULL,       -- Nomor WhatsApp/HP pemilik produk
     alamat_pemilik VARCHAR(255),           -- Domisili/RT di Kelurahan Kapasmadya Baru
     tersedia BOOLEAN DEFAULT TRUE,
+    kode_produk VARCHAR(30) UNIQUE,
+    kategori_produk VARCHAR(100),
+    id_rw VARCHAR(20),
+    nama_kelompok_up2k VARCHAR(150),
+    estimasi_terjual_per_bulan INT DEFAULT 0,
+    status_legalitas VARCHAR(100),
+    kanal_pemasaran VARCHAR(255),
+    estimasi_omzet_bulanan_rp NUMERIC(14, 2) DEFAULT 0,
+    status_sertifikasi_halal VARCHAR(50),
+    status_nib VARCHAR(50),
+    keterangan_data TEXT,
     dibuat_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     diperbarui_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -147,7 +169,28 @@ CREATE TABLE pesan_kontak (
     dibuat_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
--- 12. Tabel Log Audit Aktivitas
+-- 12. Tabel Program Kerja & Buku Pelaksanaan Tahunan per Pokja (Privat Pengurus PKK)
+CREATE TABLE program_kerja (
+    id SERIAL PRIMARY KEY,
+    tahun INT NOT NULL,
+    pokja_id INT NOT NULL REFERENCES pokja(id) ON DELETE RESTRICT,
+    kode_bidang VARCHAR(20) NOT NULL DEFAULT 'I',
+    nama_bidang VARCHAR(255) NOT NULL,
+    nomor_urut INT NOT NULL DEFAULT 1,
+    kegiatan TEXT NOT NULL,
+    sasaran TEXT NOT NULL,
+    sumber_dana VARCHAR(150) NOT NULL DEFAULT 'Swadaya',
+    bulan_pelaksanaan JSONB NOT NULL DEFAULT '[]'::jsonb,
+    daftar_pelaksanaan JSONB NOT NULL DEFAULT '[]'::jsonb,
+    status_pelaksanaan VARCHAR(30) NOT NULL DEFAULT 'belum_terlaksana' CHECK (status_pelaksanaan IN ('belum_terlaksana', 'terlaksana')),
+    tanggal_pelaksanaan DATE,
+    keterangan TEXT,
+    pengguna_id INT REFERENCES pengguna(id) ON DELETE SET NULL,
+    dibuat_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    diperbarui_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 13. Tabel Log Audit Aktivitas
 CREATE TABLE log_aktivitas (
     id SERIAL PRIMARY KEY,
     pengguna_id INT REFERENCES pengguna(id) ON DELETE SET NULL,
@@ -158,15 +201,58 @@ CREATE TABLE log_aktivitas (
     dibuat_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
+-- 14. Tabel Master Wilayah RW (Data Analis & BI - Kelurahan Kapasmadya Baru)
+CREATE TABLE master_rw (
+    id_rw VARCHAR(20) PRIMARY KEY,
+    nama_rw VARCHAR(50) NOT NULL,
+    kelurahan VARCHAR(100) NOT NULL,
+    kecamatan VARCHAR(100) NOT NULL,
+    jumlah_rt INT NOT NULL DEFAULT 0,
+    jumlah_kk INT NOT NULL DEFAULT 0,
+    jumlah_penduduk INT NOT NULL DEFAULT 0,
+    penduduk_laki_laki INT NOT NULL DEFAULT 0,
+    penduduk_perempuan INT NOT NULL DEFAULT 0,
+    jumlah_kader_pkk INT NOT NULL DEFAULT 0,
+    jumlah_posyandu INT NOT NULL DEFAULT 0,
+    jumlah_paud_ppt INT NOT NULL DEFAULT 0,
+    latitude NUMERIC(10, 6),
+    longitude NUMERIC(10, 6),
+    sumber_dan_metodologi TEXT,
+    dibuat_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 15. Tabel Survei Warga & Kepuasan Program PKK (Data Analis & BI)
+CREATE TABLE survei_warga (
+    id_responden VARCHAR(30) PRIMARY KEY,
+    id_rw VARCHAR(20) NOT NULL REFERENCES master_rw(id_rw) ON DELETE CASCADE,
+    kelompok_usia VARCHAR(50) NOT NULL,
+    status_responden VARCHAR(100) NOT NULL,
+    akses_info_kegiatan_pkk VARCHAR(100) NOT NULL,
+    pernah_mengikuti_kegiatan VARCHAR(20) NOT NULL,
+    skor_kepuasan_manfaat INT NOT NULL CHECK (skor_kepuasan_manfaat BETWEEN 1 AND 5),
+    program_prioritas_diharapkan VARCHAR(255) NOT NULL,
+    kendala_ekonomi_up2k VARCHAR(255) NOT NULL,
+    keterangan_data TEXT,
+    dibuat_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
 -- ====================================================================
 -- Indeks Performa
 -- ====================================================================
+CREATE INDEX idx_proker_tahun_pokja ON program_kerja(tahun DESC, pokja_id ASC, kode_bidang ASC, nomor_urut ASC);
 CREATE INDEX idx_kegiatan_pokja_tanggal ON kegiatan(pokja_id, tanggal DESC);
 CREATE INDEX idx_kegiatan_tanggal ON kegiatan(tanggal DESC);
 CREATE INDEX idx_kegiatan_status ON kegiatan(status);
+CREATE INDEX idx_kegiatan_rw ON kegiatan(id_rw);
+CREATE INDEX idx_kegiatan_foto_kegiatan ON kegiatan_foto(kegiatan_id, urutan ASC);
 CREATE INDEX idx_produk_pokja ON produk(pokja_id);
+CREATE INDEX idx_produk_rw ON produk(id_rw);
+CREATE INDEX idx_survei_rw ON survei_warga(id_rw);
 CREATE INDEX idx_jadwal_tanggal ON jadwal(tanggal ASC);
 CREATE INDEX idx_pengumuman_tayang ON pengumuman(tayang_mulai, tayang_sampai);
+CREATE INDEX idx_pesan_status ON pesan_kontak(status, dibuat_pada DESC);
+CREATE INDEX idx_log_dibuat_pada ON log_aktivitas(dibuat_pada DESC, id DESC);
+CREATE INDEX idx_pengguna_email ON pengguna(LOWER(email));
 
 -- ====================================================================
 -- VIEW Database
@@ -187,6 +273,13 @@ SELECT
     k.jumlah_peserta,
     k.tautan_sosmed,
     k.foto_sampul,
+    k.kode_kegiatan,
+    k.id_rw,
+    k.sumber_data,
+    k.ketepatan_tanggal,
+    k.sasaran,
+    k.sumber_dana,
+    k.cakupan_wilayah,
     k.dibuat_pada
 FROM kegiatan k
 JOIN pokja p ON k.pokja_id = p.id

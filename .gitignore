@@ -1,0 +1,19 @@
+# Dependencies & build
+node_modules/
+dist/
+.vite/
+
+# Environment & rahasia
+.env
+.env.local
+
+# File lokal / hasil runtime
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/data/*
+!backend/data/.gitkeep
+*.log
+.DS_Store
+# Environment files
+.env.*
+!.env.example

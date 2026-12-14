@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="p3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#p3)"/>
+  <circle cx="500" cy="90" r="100" fill="#ffffff" fill-opacity="0.14"/>
+  <rect x="48" y="48" width="190" height="38" rx="19" fill="#ffffff" fill-opacity="0.25"/>
+  <text x="143" y="73" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">KERAJINAN UP2K</text>
+  <text x="48" y="200" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#ffffff">Kriya &amp; Anyaman</text>
+  <text x="48" y="245" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#ffffff">Ramah Lingkungan</text>
+  <text x="48" y="300" font-family="Arial, sans-serif" font-size="18" fill="#FAE8FF">Karya Ibu-Ibu Kapasmadya Baru</text>
+</svg>

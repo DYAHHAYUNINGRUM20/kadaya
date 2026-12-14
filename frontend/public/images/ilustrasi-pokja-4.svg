@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="55%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg4)"/>
+  <circle cx="675" cy="110" r="145" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="115" cy="425" r="110" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="54" y="54" width="150" height="42" rx="21" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="129" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">POKJA IV</text>
+  <text x="54" y="195" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Kesehatan Keluarga</text>
+  <text x="54" y="245" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">&amp; Lingkungan Sehat</text>
+  <text x="54" y="302" font-family="Arial, sans-serif" font-size="20" fill="#FFE4E6">Posyandu ILP, Cegah Stunting Gempur 2T &amp; Gerakan PSN</text>
+  <text x="54" y="335" font-family="Arial, sans-serif" font-size="18" fill="#FECDD3">TP PKK Kelurahan Kapasmadya Baru, Surabaya</text>
+  <g transform="translate(620, 295)" fill="#ffffff" fill-opacity="0.24">
+    <path d="M0,44 C-46,16 -56,-22 -30,-42 C-12,-55 0,-36 0,-26 C0,-36 12,-55 30,-42 C56,-22 46,16 0,44 Z"/>
+  </g>
+</svg>

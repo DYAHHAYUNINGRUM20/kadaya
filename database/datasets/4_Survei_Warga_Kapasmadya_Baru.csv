@@ -1,0 +1,81 @@
+ID_Responden,ID_RW,Kelompok_Usia,Status_Responden,Akses_Info_Kegiatan_PKK,Pernah_Mengikuti_Kegiatan,Skor_Kepuasan_Manfaat_1_5,Program_Prioritas_Diharapkan,Kendala_Ekonomi_UP2K,Keterangan_Data
+RESP-001,RW-03,> 50 Tahun,Warga Umum,Jarang / Kurang Informasi,Ya,3,Pelatihan Tata Boga & Kemasan Modern,Desain Kemasan Kurang Menarik,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-002,RW-08,41-50 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Tidak,5,Pelatihan Tata Boga & Kemasan Modern,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-003,RW-06,31-40 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Tidak,4,"Pengurusan NIB, PIRT & Sertifikasi Halal",Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-004,RW-05,20-30 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,5,Pelatihan Tata Boga & Kemasan Modern,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-005,RW-02,31-40 Tahun,Warga Umum,"Ya, Sering",Tidak,4,Pelatihan Tata Boga & Kemasan Modern,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-006,RW-02,31-40 Tahun,Pelaku Usaha UP2K,Jarang / Kurang Informasi,Tidak,5,Urban Farming & Pengelolaan Bank Sampah,Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-007,RW-01,41-50 Tahun,Warga Umum,Kadang-kadang,Ya,4,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-008,RW-07,41-50 Tahun,Warga Umum,Jarang / Kurang Informasi,Ya,3,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-009,RW-05,> 50 Tahun,Warga Umum,Jarang / Kurang Informasi,Ya,5,Urban Farming & Pengelolaan Bank Sampah,Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-010,RW-06,31-40 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Ya,3,Urban Farming & Pengelolaan Bank Sampah,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-011,RW-01,20-30 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,4,"Pengurusan NIB, PIRT & Sertifikasi Halal",Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-012,RW-08,41-50 Tahun,Warga Umum,"Ya, Sering",Tidak,5,Pelatihan Tata Boga & Kemasan Modern,Desain Kemasan Kurang Menarik,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-013,RW-07,41-50 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Ya,5,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-014,RW-02,41-50 Tahun,Warga Umum,"Ya, Sering",Ya,4,Digital Marketing & Foto Produk UP2K,Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-015,RW-02,41-50 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,4,"Pengurusan NIB, PIRT & Sertifikasi Halal",Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-016,RW-02,31-40 Tahun,Warga Umum,Kadang-kadang,Ya,4,"Pengurusan NIB, PIRT & Sertifikasi Halal",Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-017,RW-03,31-40 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Tidak,4,Pelatihan Tata Boga & Kemasan Modern,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-018,RW-05,31-40 Tahun,Warga Umum,Kadang-kadang,Tidak,4,Digital Marketing & Foto Produk UP2K,Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-019,RW-04,20-30 Tahun,Orang Tua Murid PAUD,Kadang-kadang,Ya,4,Urban Farming & Pengelolaan Bank Sampah,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-020,RW-03,20-30 Tahun,Warga Umum,"Ya, Sering",Ya,5,Urban Farming & Pengelolaan Bank Sampah,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-021,RW-05,20-30 Tahun,Warga Umum,Kadang-kadang,Ya,5,Pelatihan Tata Boga & Kemasan Modern,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-022,RW-02,41-50 Tahun,Warga Umum,Jarang / Kurang Informasi,Ya,5,"Pengurusan NIB, PIRT & Sertifikasi Halal",Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-023,RW-03,31-40 Tahun,Orang Tua Murid PAUD,"Ya, Sering",Ya,3,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-024,RW-03,31-40 Tahun,Pelaku Usaha UP2K,Kadang-kadang,Ya,4,Edukasi Gizi Balita & Pencegahan Stunting,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-025,RW-04,> 50 Tahun,Warga Umum,Jarang / Kurang Informasi,Ya,3,Pelatihan Tata Boga & Kemasan Modern,Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-026,RW-07,31-40 Tahun,Kader PKK / KSH,Kadang-kadang,Ya,4,Digital Marketing & Foto Produk UP2K,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-027,RW-02,31-40 Tahun,Pelaku Usaha UP2K,Kadang-kadang,Ya,4,Urban Farming & Pengelolaan Bank Sampah,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-028,RW-04,41-50 Tahun,Kader PKK / KSH,Kadang-kadang,Ya,5,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-029,RW-05,31-40 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,4,Urban Farming & Pengelolaan Bank Sampah,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-030,RW-01,20-30 Tahun,Warga Umum,"Ya, Sering",Ya,3,Pelatihan Tata Boga & Kemasan Modern,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-031,RW-05,31-40 Tahun,Warga Umum,Jarang / Kurang Informasi,Ya,3,Pelatihan Tata Boga & Kemasan Modern,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-032,RW-02,20-30 Tahun,Pelaku Usaha UP2K,Jarang / Kurang Informasi,Tidak,5,"Pengurusan NIB, PIRT & Sertifikasi Halal",Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-033,RW-01,> 50 Tahun,Orang Tua Murid PAUD,Jarang / Kurang Informasi,Tidak,4,Urban Farming & Pengelolaan Bank Sampah,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-034,RW-08,41-50 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Ya,3,Edukasi Gizi Balita & Pencegahan Stunting,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-035,RW-08,41-50 Tahun,Warga Umum,Kadang-kadang,Ya,3,Digital Marketing & Foto Produk UP2K,Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-036,RW-07,> 50 Tahun,Warga Umum,Kadang-kadang,Ya,5,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-037,RW-03,41-50 Tahun,Pelaku Usaha UP2K,Jarang / Kurang Informasi,Ya,3,"Pengurusan NIB, PIRT & Sertifikasi Halal",Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-038,RW-01,20-30 Tahun,Pelaku Usaha UP2K,Kadang-kadang,Ya,5,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-039,RW-06,> 50 Tahun,Pelaku Usaha UP2K,Kadang-kadang,Tidak,5,Urban Farming & Pengelolaan Bank Sampah,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-040,RW-04,31-40 Tahun,Pelaku Usaha UP2K,Jarang / Kurang Informasi,Ya,3,Digital Marketing & Foto Produk UP2K,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-041,RW-01,41-50 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Ya,3,Pelatihan Tata Boga & Kemasan Modern,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-042,RW-04,> 50 Tahun,Warga Umum,"Ya, Sering",Ya,5,"Pengurusan NIB, PIRT & Sertifikasi Halal",Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-043,RW-01,31-40 Tahun,Warga Umum,"Ya, Sering",Ya,4,Urban Farming & Pengelolaan Bank Sampah,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-044,RW-08,20-30 Tahun,Pelaku Usaha UP2K,"Ya, Sering",Ya,4,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-045,RW-03,31-40 Tahun,Kader PKK / KSH,Kadang-kadang,Tidak,5,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-046,RW-06,31-40 Tahun,Warga Umum,"Ya, Sering",Ya,5,"Pengurusan NIB, PIRT & Sertifikasi Halal",Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-047,RW-03,41-50 Tahun,Warga Umum,Kadang-kadang,Tidak,5,"Pengurusan NIB, PIRT & Sertifikasi Halal",Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-048,RW-04,> 50 Tahun,Kader PKK / KSH,Kadang-kadang,Tidak,5,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-049,RW-05,20-30 Tahun,Warga Umum,"Ya, Sering",Ya,4,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-050,RW-02,31-40 Tahun,Warga Umum,Kadang-kadang,Ya,3,Edukasi Gizi Balita & Pencegahan Stunting,Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-051,RW-08,31-40 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,5,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-052,RW-07,31-40 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,4,Urban Farming & Pengelolaan Bank Sampah,Desain Kemasan Kurang Menarik,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-053,RW-08,20-30 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Ya,4,Urban Farming & Pengelolaan Bank Sampah,Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-054,RW-08,31-40 Tahun,Warga Umum,"Ya, Sering",Tidak,5,"Pengurusan NIB, PIRT & Sertifikasi Halal",Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-055,RW-05,> 50 Tahun,Pelaku Usaha UP2K,"Ya, Sering",Ya,3,Edukasi Gizi Balita & Pencegahan Stunting,Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-056,RW-08,31-40 Tahun,Warga Umum,Kadang-kadang,Ya,4,Urban Farming & Pengelolaan Bank Sampah,Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-057,RW-01,31-40 Tahun,Warga Umum,Kadang-kadang,Tidak,3,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-058,RW-02,41-50 Tahun,Pelaku Usaha UP2K,"Ya, Sering",Ya,4,Digital Marketing & Foto Produk UP2K,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-059,RW-01,31-40 Tahun,Kader PKK / KSH,Kadang-kadang,Tidak,3,"Pengurusan NIB, PIRT & Sertifikasi Halal",Desain Kemasan Kurang Menarik,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-060,RW-03,> 50 Tahun,Pelaku Usaha UP2K,"Ya, Sering",Ya,3,Digital Marketing & Foto Produk UP2K,Desain Kemasan Kurang Menarik,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-061,RW-03,> 50 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,3,Urban Farming & Pengelolaan Bank Sampah,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-062,RW-03,31-40 Tahun,Kader PKK / KSH,Kadang-kadang,Tidak,4,Pelatihan Tata Boga & Kemasan Modern,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-063,RW-07,31-40 Tahun,Warga Umum,Kadang-kadang,Ya,5,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-064,RW-03,31-40 Tahun,Warga Umum,Kadang-kadang,Tidak,4,Pelatihan Tata Boga & Kemasan Modern,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-065,RW-03,31-40 Tahun,Warga Umum,Kadang-kadang,Tidak,5,Pelatihan Tata Boga & Kemasan Modern,Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-066,RW-05,20-30 Tahun,Warga Umum,Jarang / Kurang Informasi,Tidak,4,"Pengurusan NIB, PIRT & Sertifikasi Halal",Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-067,RW-02,41-50 Tahun,Orang Tua Murid PAUD,Kadang-kadang,Ya,4,Digital Marketing & Foto Produk UP2K,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-068,RW-07,31-40 Tahun,Warga Umum,"Ya, Sering",Ya,5,Pelatihan Tata Boga & Kemasan Modern,Desain Kemasan Kurang Menarik,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-069,RW-01,20-30 Tahun,Pelaku Usaha UP2K,Jarang / Kurang Informasi,Tidak,4,"Pengurusan NIB, PIRT & Sertifikasi Halal",Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-070,RW-08,31-40 Tahun,Kader PKK / KSH,"Ya, Sering",Tidak,5,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-071,RW-07,> 50 Tahun,Pelaku Usaha UP2K,Kadang-kadang,Tidak,3,"Pengurusan NIB, PIRT & Sertifikasi Halal",Desain Kemasan Kurang Menarik,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-072,RW-02,31-40 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,5,Edukasi Gizi Balita & Pencegahan Stunting,Bukan Pelaku Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-073,RW-01,20-30 Tahun,Kader PKK / KSH,"Ya, Sering",Ya,3,"Pengurusan NIB, PIRT & Sertifikasi Halal",Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-074,RW-07,31-40 Tahun,Kader PKK / KSH,Jarang / Kurang Informasi,Tidak,5,Pelatihan Tata Boga & Kemasan Modern,Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-075,RW-06,> 50 Tahun,Warga Umum,Jarang / Kurang Informasi,Ya,4,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-076,RW-06,31-40 Tahun,Pelaku Usaha UP2K,Kadang-kadang,Tidak,5,"Pengurusan NIB, PIRT & Sertifikasi Halal",Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-077,RW-07,41-50 Tahun,Warga Umum,"Ya, Sering",Tidak,3,Digital Marketing & Foto Produk UP2K,Belum Memiliki Izin Edar (PIRT/Halal),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-078,RW-01,41-50 Tahun,Warga Umum,"Ya, Sering",Ya,4,Digital Marketing & Foto Produk UP2K,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-079,RW-03,31-40 Tahun,Kader PKK / KSH,"Ya, Sering",Tidak,5,Edukasi Gizi Balita & Pencegahan Stunting,Promosi Terbatas (Hanya WhatsApp/Tetangga),Data simulasi survei warga berbasis temuan wawancara mitra PKK
+RESP-080,RW-01,41-50 Tahun,Warga Umum,"Ya, Sering",Tidak,4,Pelatihan Tata Boga & Kemasan Modern,Keterbatasan Modal Usaha,Data simulasi survei warga berbasis temuan wawancara mitra PKK

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0C4A6E"/>
+      <stop offset="55%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg3)"/>
+  <circle cx="670" cy="115" r="145" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="120" cy="425" r="105" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="54" y="54" width="150" height="42" rx="21" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="129" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">POKJA III</text>
+  <text x="54" y="195" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Ketahanan Pangan</text>
+  <text x="54" y="245" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">&amp; AKU HATINYA PKK</text>
+  <text x="54" y="302" font-family="Arial, sans-serif" font-size="20" fill="#E0F2FE">Pangan B2SA, Urban Farming &amp; Pengelolaan Bank Sampah</text>
+  <text x="54" y="335" font-family="Arial, sans-serif" font-size="18" fill="#BAE6FD">TP PKK Kelurahan Kapasmadya Baru, Surabaya</text>
+  <g transform="translate(620, 300)" fill="#ffffff" fill-opacity="0.22">
+    <path d="M0,-60 C35,-45 50,-10 30,22 C12,48 -12,48 -30,22 C-50,-10 -35,-45 0,-60 Z"/>
+    <rect x="-5" y="18" width="10" height="45" rx="5"/>
+  </g>
+</svg>

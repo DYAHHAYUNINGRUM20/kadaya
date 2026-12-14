@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="avInti" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#avInti)"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="10 8" opacity="0.45">
+    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="18s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Hijab / Rambut & Bahu Seragam PKK -->
+  <path d="M40,200 C44,146 66,130 100,130 C134,130 156,146 160,200 Z" fill="#1D4ED8"/>
+  <path d="M72,134 L100,162 L128,134" fill="#FDE68A"/>
+  <path d="M56,95 C56,54 74,38 100,38 C126,38 144,54 144,95 C144,126 126,142 100,142 C74,142 56,126 56,95 Z" fill="#2563EB"/>
+  <!-- Wajah -->
+  <circle cx="100" cy="92" r="30" fill="#FDE2C8"/>
+  <path d="M72,82 C78,64 122,64 128,82 C116,74 84,74 72,82 Z" fill="#1E40AF"/>
+  <circle cx="89" cy="92" r="3" fill="#1F2937"/>
+  <circle cx="111" cy="92" r="3" fill="#1F2937"/>
+  <circle cx="83" cy="99" r="4" fill="#F472B6" opacity="0.45"/>
+  <circle cx="117" cy="99" r="4" fill="#F472B6" opacity="0.45"/>
+  <path d="M91,105 Q100,113 109,105" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Sparkle -->
+  <circle cx="152" cy="52" r="5" fill="#FBBF24">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

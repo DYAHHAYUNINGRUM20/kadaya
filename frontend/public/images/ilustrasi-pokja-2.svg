@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#831843"/>
+      <stop offset="55%" stop-color="#DB2777"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg2)"/>
+  <circle cx="690" cy="100" r="150" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="95" cy="430" r="105" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="54" y="54" width="145" height="42" rx="21" fill="#ffffff" fill-opacity="0.22"/>
+  <text x="126" y="81" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">POKJA II</text>
+  <text x="54" y="195" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Pendidikan, Literasi</text>
+  <text x="54" y="245" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">&amp; Keterampilan UP2K</text>
+  <text x="54" y="302" font-family="Arial, sans-serif" font-size="20" fill="#FCE7F3">PAUD/PPT, Taman Baca &amp; Pemberdayaan UMKM Perempuan</text>
+  <text x="54" y="335" font-family="Arial, sans-serif" font-size="18" fill="#FBCFE8">TP PKK Kelurahan Kapasmadya Baru, Surabaya</text>
+  <g transform="translate(615, 295)" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="6">
+    <rect x="-55" y="-42" width="110" height="84" rx="14"/>
+    <path d="M-25,-42 L-25,-56 C-25,-72 25,-72 25,-56 L25,-42"/>
+    <line x1="-28" y1="-4" x2="28" y2="-4"/>
+    <line x1="-28" y1="16" x2="12" y2="16"/>
+  </g>
+</svg>
