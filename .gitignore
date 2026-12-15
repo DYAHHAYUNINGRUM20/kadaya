@@ -17,3 +17,5 @@ backend/data/*
 # Environment files
 .env.*
 !.env.example
+# Temporary files
+.edge-tmp/

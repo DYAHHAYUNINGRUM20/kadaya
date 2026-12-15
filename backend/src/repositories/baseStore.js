@@ -322,10 +322,18 @@ function loadStoreFromDisk() {
       }
     });
     const existingProdCodes = new Set(store.produk.map((p) => p.kode_produk).filter(Boolean));
+    const datasetProdukByCode = new Map(datasetProduk.map((p) => [p.kode_produk, p]));
     datasetProduk.forEach((p) => {
       if (!existingProdCodes.has(p.kode_produk)) {
         counters.produk = Math.max(counters.produk, store.produk.reduce((m, x) => Math.max(m, x.id || 0), 0)) + 1;
         store.produk.push({ ...p, id: counters.produk });
+        needsResync = true;
+      }
+    });
+    store.produk.forEach((p) => {
+      const defProd = p.kode_produk && datasetProdukByCode.get(p.kode_produk);
+      if (defProd && (!p.foto_url || p.foto_url.startsWith('/images/ilustrasi-umkm-')) && defProd.foto_url && !defProd.foto_url.startsWith('/images/ilustrasi-umkm-')) {
+        p.foto_url = defProd.foto_url;
         needsResync = true;
       }
     });
@@ -508,6 +516,15 @@ async function ensureSchemaAndSeedPostgres() {
         `INSERT INTO survei_warga (id_responden, id_rw, kelompok_usia, status_responden, akses_info_kegiatan_pkk, pernah_mengikuti_kegiatan, skor_kepuasan_manfaat, program_prioritas_diharapkan, kendala_ekonomi_up2k, keterangan_data)
          VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id_responden) DO NOTHING`,
         [s.id_responden, s.id_rw, s.kelompok_usia, s.status_responden, s.akses_info_kegiatan_pkk, s.pernah_mengikuti_kegiatan, s.skor_kepuasan_manfaat, s.program_prioritas_diharapkan, s.kendala_ekonomi_up2k, s.keterangan_data]
+      );
+    }
+  }
+  for (const p of datasetProduk) {
+    if (p.kode_produk && p.foto_url && !p.foto_url.startsWith('/images/ilustrasi-umkm-')) {
+      await pool.query(
+        `UPDATE produk SET foto_url = $1, diperbarui_pada = CURRENT_TIMESTAMP
+         WHERE kode_produk = $2 AND (foto_url IS NULL OR foto_url LIKE '/images/ilustrasi-umkm-%')`,
+        [p.foto_url, p.kode_produk]
       );
     }
   }

@@ -235,3 +235,21 @@ test('Integrated BI datasets (Master RW, Kegiatan, Produk UP2K, Survei Warga) ar
   assert.equal(pengumumanRes.status, 200);
   assert.ok(pengumumanRes.data.data.length >= 6);
 });
+
+test('Public kegiatan pagination returns distinct pages and realistic photo paths', async () => {
+  const page1 = await apiFetch('/api/publik/kegiatan?halaman=1');
+  const page2 = await apiFetch('/api/publik/kegiatan?halaman=2');
+
+  assert.equal(page1.status, 200);
+  assert.equal(page2.status, 200);
+  assert.equal(page1.data.meta.halaman, 1);
+  assert.equal(page2.data.meta.halaman, 2);
+  assert.equal(page1.data.meta.total_halaman, 5);
+  assert.equal(page1.data.data.length, 9);
+  assert.equal(page2.data.data.length, 9);
+
+  const ids1 = new Set(page1.data.data.map((k) => k.id));
+  assert.ok(page2.data.data.every((k) => !ids1.has(k.id)));
+  assert.ok(page1.data.data.every((k) => k.foto_sampul && !k.foto_sampul.endsWith('.svg')));
+  assert.ok(page2.data.data.every((k) => k.foto_sampul && !k.foto_sampul.endsWith('.svg')));
+});

@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { api } from '../../services/api';
 import MediaImage from '../../components/MediaImage';
-import { Search, Calendar, MapPin, Users, Filter, X, ChevronRight, RotateCcw } from 'lucide-react';
+import { Search, Calendar, MapPin, Users, X, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 
 export default function Kegiatan() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -15,12 +15,21 @@ export default function Kegiatan() {
   const pokjaParam = searchParams.get('pokja') || '';
   const tanggalParam = searchParams.get('tanggal') || '';
   const halamanParam = searchParams.get('halaman') || '1';
+  const currentPage = Math.max(1, parseInt(halamanParam, 10) || 1);
+  const resultsRef = useRef(null);
 
   const [qInput, setQInput] = useState(qParam);
   const [selectedPokja, setSelectedPokja] = useState(pokjaParam);
   const [selectedTanggal, setSelectedTanggal] = useState(tanggalParam);
 
   useEffect(() => {
+    setQInput(qParam);
+    setSelectedPokja(pokjaParam);
+    setSelectedTanggal(tanggalParam);
+  }, [qParam, pokjaParam, tanggalParam]);
+
+  useEffect(() => {
+    let active = true;
     setLoading(true);
     const params = {};
     if (qParam) params.q = qParam;
@@ -30,11 +39,18 @@ export default function Kegiatan() {
 
     api.getKegiatanPublik(params)
       .then(res => {
-        setData(res.data);
-        setMeta(res.meta);
+        if (!active) return;
+        setData(res.data || []);
+        setMeta(res.meta || { halaman: currentPage, total: 0, total_halaman: 1 });
       })
       .catch(err => console.error(err))
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [qParam, pokjaParam, tanggalParam, halamanParam]);
 
   const applyFilters = (newQ, newPokja, newTanggal, page = 1) => {
@@ -44,6 +60,18 @@ export default function Kegiatan() {
     if (newTanggal) nextParams.tanggal = newTanggal;
     if (page > 1) nextParams.halaman = page.toString();
     setSearchParams(nextParams);
+  };
+
+  const handlePageChange = (page) => {
+    const totalPages = Math.max(1, Number(meta.total_halaman) || 1);
+    const targetPage = Math.max(1, Math.min(totalPages, Number(page) || 1));
+    if (targetPage === currentPage) return;
+    applyFilters(qParam, pokjaParam, tanggalParam, targetPage);
+    if (resultsRef.current) {
+      resultsRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleSearchSubmit = (e) => {
@@ -260,7 +288,7 @@ export default function Kegiatan() {
       </div>
 
       {/* Grid Hasil Kegiatan */}
-      {loading ? (
+      {loading && data.length === 0 ? (
         <div className="text-center py-20 text-neutral-400">
           <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-600 border-t-transparent mb-3"></div>
           <p>Mencari arsip dokumentasi kegiatan...</p>
@@ -275,6 +303,7 @@ export default function Kegiatan() {
             Coba ganti kata kunci pencarian, pilih Pokja lain, atau bersihkan filter tanggal.
           </p>
           <button
+            type="button"
             onClick={resetAllFilters}
             className="px-6 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700"
           >
@@ -282,15 +311,23 @@ export default function Kegiatan() {
           </button>
         </div>
       ) : (
-        <div className="space-y-8">
-          <div className="text-sm text-neutral-400 font-medium">
-            Ditemukan <strong>{meta.total}</strong> dokumentasi kegiatan:
+        <div ref={resultsRef} className="space-y-8 scroll-mt-24">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-neutral-400 font-medium">
+            <span>
+              Ditemukan <strong>{meta.total}</strong> dokumentasi kegiatan (Halaman <strong>{currentPage}</strong> dari <strong>{meta.total_halaman}</strong>):
+            </span>
+            {loading && (
+              <span className="inline-flex items-center gap-2 text-xs text-blue-600 font-semibold">
+                <span className="inline-block animate-spin rounded-full h-3.5 w-3.5 border-2 border-blue-600 border-t-transparent"></span>
+                Memuat halaman...
+              </span>
+            )}
           </div>
 
           {/* Catatan pengisian foto & link dokumentasi kegiatan:
               - Foto sampul diambil dari `keg.foto_sampul` (bila kosong otomatis memakai `/images/ilustrasi-pokja-{pokja_id}.svg`).
               - Tautan eksternal diambil dari `keg.tautan_sosmed` (data seed di `backend/src/repositories/baseStore.js` & `database/seed.sql`). */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 transition-opacity duration-200 ${loading ? 'opacity-60 pointer-events-none' : 'opacity-100'}`}>
             {data.map(keg => {
               const coverSrc = keg.foto_sampul || `/images/ilustrasi-pokja-${keg.pokja_id || 1}.svg`;
               return (
@@ -356,21 +393,43 @@ export default function Kegiatan() {
 
           {/* Pagination */}
           {meta.total_halaman > 1 && (
-            <div className="flex items-center justify-center gap-2 pt-6">
+            <nav aria-label="Navigasi halaman kegiatan" className="flex flex-wrap items-center justify-center gap-2 pt-6">
+              <button
+                type="button"
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage <= 1 || loading}
+                aria-label="Halaman sebelumnya"
+                className="h-11 px-3.5 rounded-xl text-sm font-bold border border-gray-200 bg-white text-neutral-500 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1 cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span className="hidden sm:inline">Sebelumnya</span>
+              </button>
               {Array.from({ length: meta.total_halaman }, (_, i) => i + 1).map(page => (
                 <button
                   key={page}
-                  onClick={() => applyFilters(qInput, selectedPokja, selectedTanggal, page)}
-                  className={`w-11 h-11 rounded-xl text-sm font-bold transition-colors ${
-                    meta.halaman === page
-                      ? 'bg-blue-600 text-white shadow-xs'
-                      : 'bg-white border border-gray-200 text-neutral-400 hover:bg-gray-100'
+                  type="button"
+                  onClick={() => handlePageChange(page)}
+                  aria-current={currentPage === page ? 'page' : undefined}
+                  className={`w-11 h-11 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+                    currentPage === page
+                      ? 'bg-blue-600 text-white shadow-sm'
+                      : 'bg-white border border-gray-200 text-neutral-400 hover:bg-gray-100 hover:text-neutral-600'
                   }`}
                 >
                   {page}
                 </button>
               ))}
-            </div>
+              <button
+                type="button"
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage >= meta.total_halaman || loading}
+                aria-label="Halaman berikutnya"
+                className="h-11 px-3.5 rounded-xl text-sm font-bold border border-gray-200 bg-white text-neutral-500 hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1 cursor-pointer"
+              >
+                <span className="hidden sm:inline">Berikutnya</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </nav>
           )}
         </div>
       )}
