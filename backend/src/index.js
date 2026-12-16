@@ -16,7 +16,7 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 // =======================================================
-// SECURITY, CORS & MONITORING MIDDLEWARE
+// SECURITY, CORS & MONITORING
 // =======================================================
 
 app.use(securityHeaders);
@@ -38,19 +38,21 @@ app.use(requestLogger);
 // DATABASE INITIALIZATION
 // =======================================================
 
-// Menyimpan proses inisialisasi agar tidak dijalankan
-// berulang kali pada setiap request.
-let dbInitPromise = null;
+// Database diinisialisasi satu kali per instance.
+let dbInitPromise;
 
 function initializeDatabase() {
   if (!dbInitPromise) {
-    dbInitPromise = baseStore.initDb();
+    dbInitPromise = baseStore.initDb().catch((error) => {
+      dbInitPromise = null;
+      throw error;
+    });
   }
 
   return dbInitPromise;
 }
 
-// Inisialisasi database sebelum request menuju endpoint API.
+// Pastikan database siap sebelum request diproses.
 app.use(async (req, res, next) => {
   try {
     await initializeDatabase();
@@ -71,7 +73,7 @@ const uploadDir = process.env.UPLOAD_DIR
 app.use('/uploads', express.static(uploadDir));
 
 // =======================================================
-// ROOT INFO & API DOCUMENTATION
+// API INFORMATION
 // =======================================================
 
 app.get('/api', (req, res) => {
@@ -113,7 +115,7 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 // =======================================================
-// LOCAL SERVER START
+// LOCAL SERVER
 // =======================================================
 
 async function startServer() {
@@ -121,20 +123,19 @@ async function startServer() {
 
   return app.listen(PORT, () => {
     console.log('=======================================================');
-    console.log(`🌸 KADAYA Server berjalan di http://localhost:${PORT}`);
+    console.log(`KADAYA berjalan di http://localhost:${PORT}`);
     console.log(
-      `🌸 Mode DB: ${
+      `Mode DB: ${
         baseStore.isPostgres()
           ? 'PostgreSQL (Live)'
           : 'In-Memory Store (Dev & Testing)'
       }`
     );
-    console.log('🌸 Arsitektur: Controller -> Service -> Repository');
+    console.log('Arsitektur: Controller -> Service -> Repository');
     console.log('=======================================================');
   });
 }
 
-// Jalankan listen() hanya ketika dijalankan secara lokal.
 if (require.main === module) {
   startServer().catch((error) => {
     console.error('[SERVER] Gagal menjalankan KADAYA:', error);
@@ -142,6 +143,12 @@ if (require.main === module) {
   });
 }
 
-// Export Express app untuk platform deployment.
-module.exports = { app, startServer };
+// =======================================================
+// VERCEL EXPORT
+// =======================================================
+
+// Export Express app secara langsung untuk Vercel.
+module.exports = app;
+module.exports.app = app;
+module.exports.startServer = startServer;
 
