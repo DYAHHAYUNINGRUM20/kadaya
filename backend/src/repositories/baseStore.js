@@ -1,3 +1,4 @@
+
 const fs = require('fs');
 const path = require('path');
 const { pool } = require('../config/db');
@@ -5,6 +6,7 @@ const logger = require('../utils/logger');
 const biDatasets = require('./biDatasets.json');
 
 let usePostgres = false;
+
 const DATA_DIR = path.join(__dirname, '../../data');
 const STORE_FILE = path.join(DATA_DIR, 'store.json');
 
@@ -42,18 +44,93 @@ const datasetProduk = biDatasets.produk_up2k.map((p, idx) => ({
 
 const defaultData = {
   pokja: [
-    { id: 1, nama: 'Pokja I', singkatan: 'Penghayatan & Gotong Royong', deskripsi: 'Pembinaan mental spiritual, pola asuh anak & remaja (PAAR), kesadaran hukum, dan semangat gotong royong warga.', warna_heksadesimal: '#2563EB', warna_teks: '#ffffff' },
-    { id: 2, nama: 'Pokja II', singkatan: 'Pendidikan & Keterampilan', deskripsi: 'Peningkatan pendidikan keluarga, literasi digital, pemberdayaan ekonomi perempuan melalui UP2K (Usaha Peningkatan Pendapatan Keluarga).', warna_heksadesimal: '#DB2777', warna_teks: '#ffffff' },
-    { id: 3, nama: 'Pokja III', singkatan: 'Penguatan Ketahanan Pangan', deskripsi: 'Pemanfaatan pekarangan (AKU HATINYA PKK), pangan Beragam, Bergizi, Seimbang dan Aman (B2SA), serta tata laksana rumah tangga.', warna_heksadesimal: '#0284C7', warna_teks: '#ffffff' },
-    { id: 4, nama: 'Pokja IV', singkatan: 'Kesehatan & Lingkungan', deskripsi: 'Pelayanan Posyandu, pencegahan stunting, kelestarian lingkungan hidup, serta perencanaan keluarga sehat berkualitas.', warna_heksadesimal: '#E11D48', warna_teks: '#ffffff' }
+    {
+      id: 1,
+      nama: 'Pokja I',
+      singkatan: 'Penghayatan & Gotong Royong',
+      deskripsi: 'Pembinaan mental spiritual, pola asuh anak & remaja (PAAR), kesadaran hukum, dan semangat gotong royong warga.',
+      warna_heksadesimal: '#2563EB',
+      warna_teks: '#ffffff'
+    },
+    {
+      id: 2,
+      nama: 'Pokja II',
+      singkatan: 'Pendidikan & Keterampilan',
+      deskripsi: 'Peningkatan pendidikan keluarga, literasi digital, pemberdayaan ekonomi perempuan melalui UP2K (Usaha Peningkatan Pendapatan Keluarga).',
+      warna_heksadesimal: '#DB2777',
+      warna_teks: '#ffffff'
+    },
+    {
+      id: 3,
+      nama: 'Pokja III',
+      singkatan: 'Penguatan Ketahanan Pangan',
+      deskripsi: 'Pemanfaatan pekarangan (AKU HATINYA PKK), pangan Beragam, Bergizi, Seimbang dan Aman (B2SA), serta tata laksana rumah tangga.',
+      warna_heksadesimal: '#0284C7',
+      warna_teks: '#ffffff'
+    },
+    {
+      id: 4,
+      nama: 'Pokja IV',
+      singkatan: 'Kesehatan & Lingkungan',
+      deskripsi: 'Pelayanan Posyandu, pencegahan stunting, kelestarian lingkungan hidup, serta perencanaan keluarga sehat berkualitas.',
+      warna_heksadesimal: '#E11D48',
+      warna_teks: '#ffffff'
+    }
   ],
+
   pengguna: [
-    { id: 1, nama: 'Admin Kelurahan Kapasmadya Baru', email: 'admin@kadaya.local', password_hash: '$2a$10$RFCFuoRNIsqKw7lRLP6p..2sNbKEjwTYbMD640hmlEaTdTA9ORWXG', peran: 'admin', pokja_id: null, wajib_ganti_sandi: false, aktif: true },
-    { id: 2, nama: 'Mbak Hilwa Nabila (PIC Pokja I)', email: 'pokja1@kadaya.local', password_hash: '$2a$10$NgBCpZsvo3tGaIbM8zxoK.5Z5RqJnz6/hdH7ijrkqb006tu4z7t8m', peran: 'pengurus_pokja', pokja_id: 1, wajib_ganti_sandi: false, aktif: true },
-    { id: 3, nama: 'Ibu Tri Astuti (PIC Pokja II)', email: 'pokja2@kadaya.local', password_hash: '$2a$10$NgBCpZsvo3tGaIbM8zxoK.5Z5RqJnz6/hdH7ijrkqb006tu4z7t8m', peran: 'pengurus_pokja', pokja_id: 2, wajib_ganti_sandi: false, aktif: true },
-    { id: 4, nama: 'Ibu Nurul Aini (PIC Pokja III)', email: 'pokja3@kadaya.local', password_hash: '$2a$10$NgBCpZsvo3tGaIbM8zxoK.5Z5RqJnz6/hdH7ijrkqb006tu4z7t8m', peran: 'pengurus_pokja', pokja_id: 3, wajib_ganti_sandi: false, aktif: true },
-    { id: 5, nama: 'Bidan Dewi Lestari (PIC Pokja IV)', email: 'pokja4@kadaya.local', password_hash: '$2a$10$NgBCpZsvo3tGaIbM8zxoK.5Z5RqJnz6/hdH7ijrkqb006tu4z7t8m', peran: 'pengurus_pokja', pokja_id: 4, wajib_ganti_sandi: false, aktif: true }
+    {
+      id: 1,
+      nama: 'Admin Kelurahan Kapasmadya Baru',
+      email: 'admin@kadaya.local',
+      password_hash: '$2a$10$RFCFuoRNIsqKw7lRLP6p..2sNbKEjwTYbMD640hmlEaTdTA9ORWXG',
+      peran: 'admin',
+      pokja_id: null,
+      wajib_ganti_sandi: false,
+      aktif: true
+    },
+    {
+      id: 2,
+      nama: 'Mbak Hilwa Nabila (PIC Pokja I)',
+      email: 'pokja1@kadaya.local',
+      password_hash: '$2a$10$NgBCpZsvo3tGaIbM8zxoK.5Z5RqJnz6/hdH7ijrkqb006tu4z7t8m',
+      peran: 'pengurus_pokja',
+      pokja_id: 1,
+      wajib_ganti_sandi: false,
+      aktif: true
+    },
+    {
+      id: 3,
+      nama: 'Ibu Tri Astuti (PIC Pokja II)',
+      email: 'pokja2@kadaya.local',
+      password_hash: '$2a$10$NgBCpZsvo3tGaIbM8zxoK.5Z5RqJnz6/hdH7ijrkqb006tu4z7t8m',
+      peran: 'pengurus_pokja',
+      pokja_id: 2,
+      wajib_ganti_sandi: false,
+      aktif: true
+    },
+    {
+      id: 4,
+      nama: 'Ibu Nurul Aini (PIC Pokja III)',
+      email: 'pokja3@kadaya.local',
+      password_hash: '$2a$10$NgBCpZsvo3tGaIbM8zxoK.5Z5RqJnz6/hdH7ijrkqb006tu4z7t8m',
+      peran: 'pengurus_pokja',
+      pokja_id: 3,
+      wajib_ganti_sandi: false,
+      aktif: true
+    },
+    {
+      id: 5,
+      nama: 'Bidan Dewi Lestari (PIC Pokja IV)',
+      email: 'pokja4@kadaya.local',
+      password_hash: '$2a$10$NgBCpZsvo3tGaIbM8zxoK.5Z5RqJnz6/hdH7ijrkqb006tu4z7t8m',
+      peran: 'pengurus_pokja',
+      pokja_id: 4,
+      wajib_ganti_sandi: false,
+      aktif: true
+    }
   ],
+
   profil_pengurus: [
     { id: 1, nama: 'WORO RENIE TRISYANTI', jabatan: 'Ketua PKK', pokja_id: null, alamat: 'MEDOKAN ASRI UTARA II BLOK G NO.20D', periode: '2024 - 2029', foto_url: null, urutan: 1, aktif: true },
     { id: 2, nama: 'SITI KHADIJAH', jabatan: 'Wakil PKK', pokja_id: null, alamat: 'KAPAS BARU 7/26', periode: '2024 - 2029', foto_url: null, urutan: 2, aktif: true },
@@ -69,11 +146,22 @@ const defaultData = {
     { id: 12, nama: 'SRI MULYANI', jabatan: 'Anggota Pokja III', pokja_id: 3, alamat: 'KAPAS MADYA 1/10', periode: '2024 - 2029', foto_url: null, urutan: 12, aktif: true },
     { id: 13, nama: 'WARSINI', jabatan: 'Anggota Pokja IV', pokja_id: 4, alamat: 'KAPAS BARU 9/4', periode: '2024 - 2029', foto_url: null, urutan: 13, aktif: true }
   ],
+
   kegiatan: datasetKegiatan,
+
   kegiatan_foto: [
-    { id: 1, kegiatan_id: 28, url: '/images/pokja-iii-pemanfaatan-lahan-pekarangan.jpg', keterangan: 'Dokumentasi kegiatan Pemanfaatan Lahan Pekarangan (Hatinya PKK) Bersama Ketua PKK, 25 Mei 2026', adalah_sampul: true, urutan: 1 }
+    {
+      id: 1,
+      kegiatan_id: 28,
+      url: '/images/pokja-iii-pemanfaatan-lahan-pekarangan.jpg',
+      keterangan: 'Dokumentasi kegiatan Pemanfaatan Lahan Pekarangan (Hatinya PKK) Bersama Ketua PKK, 25 Mei 2026',
+      adalah_sampul: true,
+      urutan: 1
+    }
   ],
+
   produk: datasetProduk,
+
   jadwal: [
     {
       id: 1,
@@ -136,6 +224,7 @@ const defaultData = {
       status: 'selesai'
     }
   ],
+
   pengumuman: [
     {
       id: 1,
@@ -186,6 +275,7 @@ const defaultData = {
       tayang_sampai: '2027-06-30'
     }
   ],
+
   pesan_kontak: [
     {
       id: 1,
@@ -221,6 +311,7 @@ const defaultData = {
       dibuat_pada: '2026-11-22T09:12:00Z'
     }
   ],
+
   program_kerja: [
     { id: 1, tahun: 2025, pokja_id: 2, kode_bidang: 'I', nama_bidang: 'Program Pendidikan dan Keterampilan', nomor_urut: 1, kegiatan: 'Pendataan ulang PAUD, SPS (PPT) se-wilayah Kelurahan Kapasmadya', sasaran: 'SPS (PPT) se-wilayah Kelurahan Kapasmadya Baru', sumber_dana: 'Swadaya', bulan_pelaksanaan: [2], daftar_pelaksanaan: [{ id: 'seed-1-1', tanggal: '2025-02-05', bulan: 2, uraian: 'Pendataan ulang PAUD & SPS se-Kelurahan', lokasi: 'Kelurahan Kapasmadya Baru', jumlah_peserta: 24, keterangan: 'Terlaksana pada tgl 5-2-2025' }], status_pelaksanaan: 'terlaksana', tanggal_pelaksanaan: '2025-02-05', keterangan: 'Terlaksana pada tgl 5-2-2025', pengguna_id: 3 },
     { id: 2, tahun: 2025, pokja_id: 2, kode_bidang: 'I', nama_bidang: 'Program Pendidikan dan Keterampilan', nomor_urut: 2, kegiatan: 'Sosialisasi Literasi di Taman Baca di wilayah Kelurahan Kapasmadya', sasaran: 'PKK RW 1-8 & masyarakat', sumber_dana: 'Swadaya', bulan_pelaksanaan: [3], daftar_pelaksanaan: [{ id: 'seed-2-1', tanggal: '2025-03-20', bulan: 3, uraian: 'Sosialisasi Literasi Taman Baca', lokasi: 'Taman Baca RW 03', jumlah_peserta: 30, keterangan: 'Terlaksana pada tgl 20-3-2025' }], status_pelaksanaan: 'terlaksana', tanggal_pelaksanaan: '2025-03-20', keterangan: 'Terlaksana pada tgl 20-3-2025', pengguna_id: 3 },
@@ -245,6 +336,7 @@ const defaultData = {
     { id: 21, tahun: 2026, pokja_id: 4, kode_bidang: 'I', nama_bidang: 'Kesehatan & Posyandu', nomor_urut: 1, kegiatan: 'Posyandu Terintegrasi ILP & pemberian Vitamin A balita', sasaran: 'Balita & Lansia RW 1-8', sumber_dana: 'Swadaya & APBD', bulan_pelaksanaan: [2, 8], daftar_pelaksanaan: [], status_pelaksanaan: 'terlaksana', tanggal_pelaksanaan: '2026-08-20', keterangan: 'Terlaksana Februari & Agustus', pengguna_id: 5 },
     { id: 22, tahun: 2026, pokja_id: 4, kode_bidang: 'II', nama_bidang: 'Kelestarian Lingkungan Hidup', nomor_urut: 1, kegiatan: 'Gerakan PSN (Pemberantasan Sarang Nyamuk) bebas DBD serentak', sasaran: 'Kader Jumantik & rumah warga RW 1-8', sumber_dana: 'Swadaya', bulan_pelaksanaan: [], daftar_pelaksanaan: [], status_pelaksanaan: 'belum_terlaksana', tanggal_pelaksanaan: null, keterangan: 'Agenda pemantauan jentik lanjutan', pengguna_id: 5 }
   ],
+
   log_aktivitas: [
     { id: 1, pengguna_id: 1, nama_pengguna: 'Admin', aksi: 'SEEDED', entitas: 'sistem', entitas_id: 0, rincian: 'Inisialisasi data master PKK Kelurahan Kapasmadya Baru', dibuat_pada: '2026-11-22T10:00:00Z' },
     { id: 2, pengguna_id: 2, nama_pengguna: 'Mbak Hilwa Nabila (Pokja I)', aksi: 'CREATE', entitas: 'kegiatan', entitas_id: 30, rincian: 'Unggah dokumentasi: Peringatan Hari Kesatuan Gerak (HKG) PKK ke-54', dibuat_pada: '2026-11-22T10:15:00Z' },
@@ -252,6 +344,7 @@ const defaultData = {
     { id: 4, pengguna_id: 4, nama_pengguna: 'Ibu Nurul Aini (Pokja III)', aksi: 'CREATE', entitas: 'kegiatan', entitas_id: 28, rincian: 'Unggah dokumentasi: Pemanfaatan Lahan Pekarangan (Hatinya PKK) Bersama Ketua PKK', dibuat_pada: '2026-11-22T11:30:00Z' },
     { id: 5, pengguna_id: 5, nama_pengguna: 'Bidan Dewi Lestari (Pokja IV)', aksi: 'CREATE', entitas: 'kegiatan', entitas_id: 27, rincian: 'Unggah dokumentasi: Sosialisasi Kebijakan Pelaksanaan Program Pemeriksaan Kesehatan Gratis', dibuat_pada: '2026-11-22T12:00:00Z' }
   ],
+
   master_rw: biDatasets.master_rw,
   survei_warga: biDatasets.survei_warga
 };
@@ -271,13 +364,26 @@ const counters = {
   program_kerja: 30
 };
 
+// Perubahan: JSON Store hanya digunakan untuk development lokal.
 function persistStore() {
-  if (usePostgres || process.env.NODE_ENV === 'test') return;
+  if (
+    usePostgres ||
+    process.env.NODE_ENV === 'test' ||
+    process.env.NODE_ENV === 'production'
+  ) {
+    return;
+  }
+
   try {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
-    fs.writeFileSync(STORE_FILE, JSON.stringify({ store, counters }, null, 2), 'utf8');
+
+    fs.writeFileSync(
+      STORE_FILE,
+      JSON.stringify({ store, counters }, null, 2),
+      'utf8'
+    );
   } catch (err) {
     logger.error('DB', 'Gagal menyimpan store ke disk', err);
   }
@@ -285,13 +391,16 @@ function persistStore() {
 
 function loadStoreFromDisk() {
   if (process.env.NODE_ENV === 'test') return;
+
   try {
     if (!fs.existsSync(STORE_FILE)) {
       persistStore();
       return;
     }
+
     const raw = fs.readFileSync(STORE_FILE, 'utf8');
     const parsed = JSON.parse(raw);
+
     if (parsed && parsed.store) {
       Object.keys(defaultData).forEach((key) => {
         if (Array.isArray(parsed.store[key])) {
@@ -299,57 +408,88 @@ function loadStoreFromDisk() {
         }
       });
     }
+
     if (parsed && parsed.counters) {
       Object.assign(counters, parsed.counters);
     }
 
-    // Sinkronisasi otomatis dataset BI jika store.json dibuat sebelum integrasi dataset
     let needsResync = false;
+
     if (!Array.isArray(store.master_rw) || store.master_rw.length === 0) {
       store.master_rw = JSON.parse(JSON.stringify(defaultData.master_rw));
       needsResync = true;
     }
+
     if (!Array.isArray(store.survei_warga) || store.survei_warga.length === 0) {
       store.survei_warga = JSON.parse(JSON.stringify(defaultData.survei_warga));
       needsResync = true;
     }
-    const existingKegCodes = new Set(store.kegiatan.map((k) => k.kode_kegiatan).filter(Boolean));
+
+    const existingKegCodes = new Set(
+      store.kegiatan.map((k) => k.kode_kegiatan).filter(Boolean)
+    );
+
     datasetKegiatan.forEach((k) => {
       if (!existingKegCodes.has(k.kode_kegiatan)) {
-        counters.kegiatan = Math.max(counters.kegiatan, store.kegiatan.reduce((m, x) => Math.max(m, x.id || 0), 0)) + 1;
+        counters.kegiatan = Math.max(
+          counters.kegiatan,
+          store.kegiatan.reduce((m, x) => Math.max(m, x.id || 0), 0)
+        ) + 1;
+
         store.kegiatan.push({ ...k, id: counters.kegiatan });
         needsResync = true;
       }
     });
-    const existingProdCodes = new Set(store.produk.map((p) => p.kode_produk).filter(Boolean));
-    const datasetProdukByCode = new Map(datasetProduk.map((p) => [p.kode_produk, p]));
+
+    const existingProdCodes = new Set(
+      store.produk.map((p) => p.kode_produk).filter(Boolean)
+    );
+
+    const datasetProdukByCode = new Map(
+      datasetProduk.map((p) => [p.kode_produk, p])
+    );
+
     datasetProduk.forEach((p) => {
       if (!existingProdCodes.has(p.kode_produk)) {
-        counters.produk = Math.max(counters.produk, store.produk.reduce((m, x) => Math.max(m, x.id || 0), 0)) + 1;
+        counters.produk = Math.max(
+          counters.produk,
+          store.produk.reduce((m, x) => Math.max(m, x.id || 0), 0)
+        ) + 1;
+
         store.produk.push({ ...p, id: counters.produk });
         needsResync = true;
       }
     });
+
     store.produk.forEach((p) => {
       const defProd = p.kode_produk && datasetProdukByCode.get(p.kode_produk);
-      if (defProd && (!p.foto_url || p.foto_url.startsWith('/images/ilustrasi-umkm-')) && defProd.foto_url && !defProd.foto_url.startsWith('/images/ilustrasi-umkm-')) {
+
+      if (
+        defProd &&
+        (!p.foto_url || p.foto_url.startsWith('/images/ilustrasi-umkm-')) &&
+        defProd.foto_url &&
+        !defProd.foto_url.startsWith('/images/ilustrasi-umkm-')
+      ) {
         p.foto_url = defProd.foto_url;
         needsResync = true;
       }
     });
-    // Pastikan semua kegiatan memiliki foto_sampul dan tautan_sosmed default serta pengumuman aktif lengkap
+
     store.kegiatan.forEach((k) => {
       if (!k.foto_sampul) {
         k.foto_sampul = `/images/ilustrasi-pokja-${k.pokja_id || 1}.svg`;
         needsResync = true;
       }
+
       if (!k.tautan_sosmed) {
         k.tautan_sosmed = 'https://www.instagram.com/pkk_kapasmadyabaru/';
         needsResync = true;
       }
     });
+
     defaultData.pengumuman.forEach((defP) => {
       const existingP = store.pengumuman.find((p) => p.id === defP.id);
+
       if (!existingP) {
         store.pengumuman.push({ ...defP });
         counters.pengumuman = Math.max(counters.pengumuman, defP.id);
@@ -359,6 +499,7 @@ function loadStoreFromDisk() {
         needsResync = true;
       }
     });
+
     if (needsResync) {
       persistStore();
       logger.info('DB', 'Dataset BI berhasil disinkronkan ke store lokal.');
@@ -366,7 +507,10 @@ function loadStoreFromDisk() {
 
     logger.info('DB', `Data lokal berhasil dimuat dari ${STORE_FILE}`);
   } catch (err) {
-    logger.warn('DB', `Gagal memuat store dari disk, memakai data awal: ${err.message}`);
+    logger.warn(
+      'DB',
+      `Gagal memuat store dari disk, memakai data awal: ${err.message}`
+    );
   }
 }
 
@@ -384,7 +528,8 @@ async function ensureSchemaAndSeedPostgres() {
       sumber_dana VARCHAR(150) NOT NULL DEFAULT 'Swadaya',
       bulan_pelaksanaan JSONB NOT NULL DEFAULT '[]'::jsonb,
       daftar_pelaksanaan JSONB NOT NULL DEFAULT '[]'::jsonb,
-      status_pelaksanaan VARCHAR(30) NOT NULL DEFAULT 'belum_terlaksana' CHECK (status_pelaksanaan IN ('belum_terlaksana', 'terlaksana')),
+      status_pelaksanaan VARCHAR(30) NOT NULL DEFAULT 'belum_terlaksana'
+        CHECK (status_pelaksanaan IN ('belum_terlaksana', 'terlaksana')),
       tanggal_pelaksanaan DATE,
       keterangan TEXT,
       pengguna_id INT REFERENCES pengguna(id) ON DELETE SET NULL,
@@ -392,28 +537,47 @@ async function ensureSchemaAndSeedPostgres() {
       diperbarui_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
     )
   `);
+
   await pool.query(`
     ALTER TABLE program_kerja
     ADD COLUMN IF NOT EXISTS daftar_pelaksanaan JSONB NOT NULL DEFAULT '[]'::jsonb
   `);
+
   await pool.query(`
     CREATE INDEX IF NOT EXISTS idx_proker_tahun_pokja
     ON program_kerja(tahun DESC, pokja_id ASC, kode_bidang ASC, nomor_urut ASC)
   `);
+
   await pool.query(`
     ALTER TABLE profil_pengurus
     ADD COLUMN IF NOT EXISTS alamat VARCHAR(255)
   `);
 
-  const prokerCountRes = await pool.query('SELECT COUNT(*) FROM program_kerja');
+  const prokerCountRes = await pool.query(
+    'SELECT COUNT(*) FROM program_kerja'
+  );
+
   const prokerCount = parseInt(prokerCountRes.rows[0].count, 10);
-  if (prokerCount === 0 && Array.isArray(defaultData.program_kerja) && defaultData.program_kerja.length > 0) {
-    logger.info('DB', 'Tabel program_kerja kosong, mengisi data awal program_kerja...');
+
+  if (
+    prokerCount === 0 &&
+    Array.isArray(defaultData.program_kerja) &&
+    defaultData.program_kerja.length > 0
+  ) {
+    logger.info(
+      'DB',
+      'Tabel program_kerja kosong, mengisi data awal program_kerja...'
+    );
+
     for (const item of defaultData.program_kerja) {
       await pool.query(
         `INSERT INTO program_kerja
-          (id, tahun, pokja_id, kode_bidang, nama_bidang, nomor_urut, kegiatan, sasaran, sumber_dana, bulan_pelaksanaan, daftar_pelaksanaan, status_pelaksanaan, tanggal_pelaksanaan, keterangan, pengguna_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11::jsonb, $12, $13, $14, $15)
+          (id, tahun, pokja_id, kode_bidang, nama_bidang, nomor_urut,
+           kegiatan, sasaran, sumber_dana, bulan_pelaksanaan,
+           daftar_pelaksanaan, status_pelaksanaan, tanggal_pelaksanaan,
+           keterangan, pengguna_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
+                 $10::jsonb, $11::jsonb, $12, $13, $14, $15)
          ON CONFLICT (id) DO NOTHING`,
         [
           item.id,
@@ -434,11 +598,17 @@ async function ensureSchemaAndSeedPostgres() {
         ]
       );
     }
-    await pool.query("SELECT setval('program_kerja_id_seq', COALESCE((SELECT MAX(id) FROM program_kerja), 1))");
-    logger.info('DB', `Auto-seed ${defaultData.program_kerja.length} baris program_kerja selesai.`);
+
+    await pool.query(
+      "SELECT setval('program_kerja_id_seq', COALESCE((SELECT MAX(id) FROM program_kerja), 1))"
+    );
+
+    logger.info(
+      'DB',
+      `Auto-seed ${defaultData.program_kerja.length} baris program_kerja selesai.`
+    );
   }
 
-  // Migrasi & auto-seed tabel serta kolom Dataset BI (Master RW, Survei Warga, Kegiatan & Produk BI)
   await pool.query(`
     ALTER TABLE kegiatan
       ADD COLUMN IF NOT EXISTS kode_kegiatan VARCHAR(30) UNIQUE,
@@ -449,6 +619,7 @@ async function ensureSchemaAndSeedPostgres() {
       ADD COLUMN IF NOT EXISTS sumber_dana VARCHAR(150),
       ADD COLUMN IF NOT EXISTS cakupan_wilayah VARCHAR(150)
   `);
+
   await pool.query(`
     ALTER TABLE produk
       ADD COLUMN IF NOT EXISTS kode_produk VARCHAR(30) UNIQUE,
@@ -463,6 +634,7 @@ async function ensureSchemaAndSeedPostgres() {
       ADD COLUMN IF NOT EXISTS status_nib VARCHAR(50),
       ADD COLUMN IF NOT EXISTS keterangan_data TEXT
   `);
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS master_rw (
       id_rw VARCHAR(20) PRIMARY KEY,
@@ -483,6 +655,7 @@ async function ensureSchemaAndSeedPostgres() {
       dibuat_pada TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
     )
   `);
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS survei_warga (
       id_responden VARCHAR(30) PRIMARY KEY,
@@ -491,7 +664,8 @@ async function ensureSchemaAndSeedPostgres() {
       status_responden VARCHAR(100) NOT NULL,
       akses_info_kegiatan_pkk VARCHAR(100) NOT NULL,
       pernah_mengikuti_kegiatan VARCHAR(20) NOT NULL,
-      skor_kepuasan_manfaat INT NOT NULL CHECK (skor_kepuasan_manfaat BETWEEN 1 AND 5),
+      skor_kepuasan_manfaat INT NOT NULL
+        CHECK (skor_kepuasan_manfaat BETWEEN 1 AND 5),
       program_prioritas_diharapkan VARCHAR(255) NOT NULL,
       kendala_ekonomi_up2k VARCHAR(255) NOT NULL,
       keterangan_data TEXT,
@@ -500,58 +674,142 @@ async function ensureSchemaAndSeedPostgres() {
   `);
 
   const rwCountRes = await pool.query('SELECT COUNT(*) FROM master_rw');
+
   if (parseInt(rwCountRes.rows[0].count, 10) === 0) {
     for (const r of biDatasets.master_rw) {
       await pool.query(
-        `INSERT INTO master_rw (id_rw, nama_rw, kelurahan, kecamatan, jumlah_rt, jumlah_kk, jumlah_penduduk, penduduk_laki_laki, penduduk_perempuan, jumlah_kader_pkk, jumlah_posyandu, jumlah_paud_ppt, latitude, longitude, sumber_dan_metodologi)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) ON CONFLICT (id_rw) DO NOTHING`,
-        [r.id_rw, r.nama_rw, r.kelurahan, r.kecamatan, r.jumlah_rt, r.jumlah_kk, r.jumlah_penduduk, r.penduduk_laki_laki, r.penduduk_perempuan, r.jumlah_kader_pkk, r.jumlah_posyandu, r.jumlah_paud_ppt, r.latitude, r.longitude, r.sumber_dan_metodologi]
+        `INSERT INTO master_rw
+          (id_rw, nama_rw, kelurahan, kecamatan, jumlah_rt, jumlah_kk,
+           jumlah_penduduk, penduduk_laki_laki, penduduk_perempuan,
+           jumlah_kader_pkk, jumlah_posyandu, jumlah_paud_ppt,
+           latitude, longitude, sumber_dan_metodologi)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)
+         ON CONFLICT (id_rw) DO NOTHING`,
+        [
+          r.id_rw,
+          r.nama_rw,
+          r.kelurahan,
+          r.kecamatan,
+          r.jumlah_rt,
+          r.jumlah_kk,
+          r.jumlah_penduduk,
+          r.penduduk_laki_laki,
+          r.penduduk_perempuan,
+          r.jumlah_kader_pkk,
+          r.jumlah_posyandu,
+          r.jumlah_paud_ppt,
+          r.latitude,
+          r.longitude,
+          r.sumber_dan_metodologi
+        ]
       );
     }
   }
-  const surveiCountRes = await pool.query('SELECT COUNT(*) FROM survei_warga');
+
+  const surveiCountRes = await pool.query(
+    'SELECT COUNT(*) FROM survei_warga'
+  );
+
   if (parseInt(surveiCountRes.rows[0].count, 10) === 0) {
     for (const s of biDatasets.survei_warga) {
       await pool.query(
-        `INSERT INTO survei_warga (id_responden, id_rw, kelompok_usia, status_responden, akses_info_kegiatan_pkk, pernah_mengikuti_kegiatan, skor_kepuasan_manfaat, program_prioritas_diharapkan, kendala_ekonomi_up2k, keterangan_data)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (id_responden) DO NOTHING`,
-        [s.id_responden, s.id_rw, s.kelompok_usia, s.status_responden, s.akses_info_kegiatan_pkk, s.pernah_mengikuti_kegiatan, s.skor_kepuasan_manfaat, s.program_prioritas_diharapkan, s.kendala_ekonomi_up2k, s.keterangan_data]
+        `INSERT INTO survei_warga
+          (id_responden, id_rw, kelompok_usia, status_responden,
+           akses_info_kegiatan_pkk, pernah_mengikuti_kegiatan,
+           skor_kepuasan_manfaat, program_prioritas_diharapkan,
+           kendala_ekonomi_up2k, keterangan_data)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+         ON CONFLICT (id_responden) DO NOTHING`,
+        [
+          s.id_responden,
+          s.id_rw,
+          s.kelompok_usia,
+          s.status_responden,
+          s.akses_info_kegiatan_pkk,
+          s.pernah_mengikuti_kegiatan,
+          s.skor_kepuasan_manfaat,
+          s.program_prioritas_diharapkan,
+          s.kendala_ekonomi_up2k,
+          s.keterangan_data
+        ]
       );
     }
   }
+
   for (const p of datasetProduk) {
-    if (p.kode_produk && p.foto_url && !p.foto_url.startsWith('/images/ilustrasi-umkm-')) {
+    if (
+      p.kode_produk &&
+      p.foto_url &&
+      !p.foto_url.startsWith('/images/ilustrasi-umkm-')
+    ) {
       await pool.query(
-        `UPDATE produk SET foto_url = $1, diperbarui_pada = CURRENT_TIMESTAMP
-         WHERE kode_produk = $2 AND (foto_url IS NULL OR foto_url LIKE '/images/ilustrasi-umkm-%')`,
+        `UPDATE produk
+         SET foto_url = $1, diperbarui_pada = CURRENT_TIMESTAMP
+         WHERE kode_produk = $2
+         AND (foto_url IS NULL OR foto_url LIKE '/images/ilustrasi-umkm-%')`,
         [p.foto_url, p.kode_produk]
       );
     }
   }
 }
 
+// Perubahan: Production wajib menggunakan PostgreSQL.
+// Jika PostgreSQL gagal, aplikasi akan menampilkan error, bukan fallback.
 async function initDb() {
-  if (process.env.NODE_ENV === 'test' && process.env.FORCE_IN_MEMORY === 'true') {
+  if (
+    process.env.NODE_ENV === 'test' &&
+    process.env.FORCE_IN_MEMORY === 'true'
+  ) {
     usePostgres = false;
     return;
   }
+
   try {
     const res = await pool.query('SELECT NOW()');
+
     usePostgres = true;
-    logger.info('DB', `Terhubung ke PostgreSQL: ${res.rows[0].now}`);
+
+    logger.info(
+      'DB',
+      `Terhubung ke PostgreSQL: ${res.rows[0].now}`
+    );
+
     await ensureSchemaAndSeedPostgres();
+
+    logger.info(
+      'DB',
+      'Schema dan data awal PostgreSQL berhasil disiapkan.'
+    );
   } catch (err) {
     usePostgres = false;
-    logger.warn('DB', `PostgreSQL tidak terdeteksi (${err.message}). Menggunakan JSON store lokal.`);
+
+    logger.error(
+      'DB',
+      `Koneksi atau inisialisasi PostgreSQL gagal: ${err.message}`
+    );
+
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error(
+        `Database PostgreSQL production gagal: ${err.message}`
+      );
+    }
+
+    logger.warn(
+      'DB',
+      'Menggunakan JSON store lokal untuk development.'
+    );
+
     loadStoreFromDisk();
   }
 }
 
 function resetMemoryStoreForTest() {
   const fresh = JSON.parse(JSON.stringify(defaultData));
+
   Object.keys(fresh).forEach((key) => {
     store[key] = fresh[key];
   });
+
   Object.assign(counters, {
     kegiatan: 60,
     kegiatan_foto: 10,
@@ -575,3 +833,4 @@ module.exports = {
   persistStore,
   resetMemoryStoreForTest
 };
+
