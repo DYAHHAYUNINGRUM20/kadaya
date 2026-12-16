@@ -19,3 +19,5 @@ backend/data/*
 !.env.example
 # Temporary files
 .edge-tmp/
+.vercel
+.env*
