@@ -567,6 +567,60 @@ async function ensureSchemaAndSeedPostgres() {
     ADD COLUMN IF NOT EXISTS alamat VARCHAR(255)
   `);
 
+  // Ensure master Pokja data exists.
+  for (const item of defaultData.pokja) {
+    await pool.query(
+      `INSERT INTO pokja
+        (id, nama, singkatan, deskripsi, warna_heksadesimal, warna_teks)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT DO NOTHING`,
+      [item.id, item.nama, item.singkatan, item.deskripsi,
+       item.warna_heksadesimal, item.warna_teks]
+    );
+  }
+
+  await pool.query(`
+    SELECT setval('pokja_id_seq',
+      GREATEST(COALESCE((SELECT MAX(id) FROM pokja), 1), 1))
+  `);
+  // Ensure user accounts exist without overwriting existing records.
+  for (const item of defaultData.pengguna) {
+    await pool.query(
+      `INSERT INTO pengguna
+        (id, nama, email, password_hash, peran, pokja_id,
+         wajib_ganti_sandi, aktif)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       ON CONFLICT DO NOTHING`,
+      [item.id, item.nama, item.email, item.password_hash,
+       item.peran, item.pokja_id, item.wajib_ganti_sandi, item.aktif]
+    );
+  }
+
+  // Ensure organizer profiles exist.
+  for (const item of defaultData.profil_pengurus) {
+    await pool.query(
+      `INSERT INTO profil_pengurus
+        (id, nama, jabatan, pokja_id, alamat, periode,
+         foto_url, urutan, aktif)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+       ON CONFLICT DO NOTHING`,
+      [item.id, item.nama, item.jabatan, item.pokja_id, item.alamat,
+       item.periode, item.foto_url, item.urutan, item.aktif]
+    );
+  }
+
+  // Synchronize ID sequences.
+  await pool.query(`
+    SELECT setval('pengguna_id_seq',
+      GREATEST(COALESCE((SELECT MAX(id) FROM pengguna), 1), 1))
+  `);
+
+  await pool.query(`
+    SELECT setval('profil_pengurus_id_seq',
+      GREATEST(COALESCE((SELECT MAX(id) FROM profil_pengurus), 1), 1))
+  `);
+
+  logger.info('DB', 'Master data checked successfully.');
   const prokerCountRes = await pool.query(
     'SELECT COUNT(*) FROM program_kerja'
   );
