@@ -253,7 +253,7 @@ Akun bawaan dari `seed.sql`. Segera ganti kata sandi setelah login pertama, dan 
 
 | Peran | Email | Kata Sandi |
 |---|---|---|
-| Admin Kelurahan | `admin@kadaya.local` | `Sandi4998#` |
+| Admin Kelurahan | `admin@kadaya.local` | `Admin#2026` |
 | Pengurus Pokja I | `pokja1@kadaya.local` | `Pokja#2026` |
 | Pengurus Pokja II | `pokja2@kadaya.local` | `Pokja#2026` |
 | Pengurus Pokja III | `pokja3@kadaya.local` | `Pokja#2026` |
