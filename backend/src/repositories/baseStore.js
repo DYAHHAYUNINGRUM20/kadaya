@@ -7,6 +7,12 @@ const biDatasets = require('./biDatasets.json');
 
 let usePostgres = false;
 
+// Vercel menggunakan filesystem read-only.
+const IS_VERCEL_RUNTIME = process.env.VERCEL === '1';
+
+const IS_PRODUCTION =
+  process.env.NODE_ENV === 'production' || IS_VERCEL_RUNTIME;
+
 const DATA_DIR = path.join(__dirname, '../../data');
 const STORE_FILE = path.join(DATA_DIR, 'store.json');
 
@@ -366,10 +372,11 @@ const counters = {
 
 // Perubahan: JSON Store hanya digunakan untuk development lokal.
 function persistStore() {
+  // JSON Store hanya untuk development lokal.
   if (
     usePostgres ||
     process.env.NODE_ENV === 'test' ||
-    process.env.NODE_ENV === 'production'
+    IS_PRODUCTION
   ) {
     return;
   }
@@ -388,8 +395,15 @@ function persistStore() {
     logger.error('DB', 'Gagal menyimpan store ke disk', err);
   }
 }
-
 function loadStoreFromDisk() {
+// JSON Store hanya digunakan di development lokal.
+  if (
+    process.env.NODE_ENV === 'test' ||
+    IS_PRODUCTION
+  ) {
+    return;
+  }
+
   if (process.env.NODE_ENV === 'test') return;
 
   try {
@@ -767,14 +781,14 @@ async function initDb() {
   try {
     const res = await pool.query('SELECT NOW()');
 
-    usePostgres = true;
-
     logger.info(
       'DB',
       `Terhubung ke PostgreSQL: ${res.rows[0].now}`
     );
 
     await ensureSchemaAndSeedPostgres();
+
+    usePostgres = true;
 
     logger.info(
       'DB',
@@ -788,7 +802,7 @@ async function initDb() {
       `Koneksi atau inisialisasi PostgreSQL gagal: ${err.message}`
     );
 
-    if (process.env.NODE_ENV === 'production') {
+    if (IS_PRODUCTION) {
       throw new Error(
         `Database PostgreSQL production gagal: ${err.message}`
       );
@@ -802,7 +816,6 @@ async function initDb() {
     loadStoreFromDisk();
   }
 }
-
 function resetMemoryStoreForTest() {
   const fresh = JSON.parse(JSON.stringify(defaultData));
 
